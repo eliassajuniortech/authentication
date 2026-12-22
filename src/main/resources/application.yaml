@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: authentication
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  datasource:
+    url: jdbc:postgresql://localhost:${DATASOURCE_PORT}/${DATASOURCE_DATASOURCE}
+    username: ${DATASOURCE_USERNAME}
+    password: ${DATASOURCE_PASSWORD}
+
+server:
+  port: 8080
