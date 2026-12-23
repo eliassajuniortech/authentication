@@ -51,7 +51,7 @@ public class User implements UserDetails {
   @Column(nullable = false)
   private String password;
 
-  @ManyToMany(fetch = FetchType.LAZY)
+  @ManyToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
   @JoinTable(name = "users_roles", joinColumns = @JoinColumn(name = "user_id", nullable = false), inverseJoinColumns = @JoinColumn(name = "role_id", nullable = false))
   private Set<Role> roles = new HashSet<>();
 
@@ -79,5 +79,9 @@ public class User implements UserDetails {
 
   public void setRoles(Role role) {
     this.roles.add(role);
+  }
+
+  public void changeName(String value) {
+    this.name = value;
   }
 }
