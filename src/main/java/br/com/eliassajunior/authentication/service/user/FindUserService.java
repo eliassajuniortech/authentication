@@ -14,8 +14,8 @@ public class FindUserService {
 
   private final UserRepository userRepository;
 
-  public UserOutput execute(String id) {
-    return this.userRepository.findById(UUID.fromString(id)).map(UserOutput::from)
+  public UserOutput execute(UUID id) {
+    return this.userRepository.findById(id).map(UserOutput::from)
             .orElseThrow(
                     () -> new UserNotFoundException("User not found.")
     );

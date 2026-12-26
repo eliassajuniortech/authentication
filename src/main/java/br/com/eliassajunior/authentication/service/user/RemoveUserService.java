@@ -14,7 +14,7 @@ public class RemoveUserService {
   private final UserRepository userRepository;
 
   @Transactional
-  public void execute(String id) {
-    this.userRepository.deleteById(UUID.fromString(id));
+  public void execute(UUID id) {
+    this.userRepository.deleteById(id);
   }
 }

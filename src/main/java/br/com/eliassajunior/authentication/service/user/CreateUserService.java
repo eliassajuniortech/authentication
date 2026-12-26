@@ -21,7 +21,7 @@ public class CreateUserService {
 
   public UserOutput execute(CreateUserInput input) {
     if (this.userRepository.existsByEmail(input.email())) {
-      throw new EmailAlreadyExistsException("Email already exists!");
+      throw new EmailAlreadyExistsException("E-mail já está cadastrado.");
     }
 
     var password = this.passwordEncoder.encode(input.password());

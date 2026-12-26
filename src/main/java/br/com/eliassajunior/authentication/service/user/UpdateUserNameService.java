@@ -15,8 +15,8 @@ public class UpdateUserNameService {
 
   private final UserRepository userRepository;
 
-  public UserOutput execute(String id, UpdateUserNameInput input) {
-    var user = this.userRepository.findById(UUID.fromString(id)).orElseThrow(
+  public UserOutput execute(UUID id, UpdateUserNameInput input) {
+    var user = this.userRepository.findById(id).orElseThrow(
             () -> new UserNotFoundException("User not found.")
     );
 
