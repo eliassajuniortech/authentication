@@ -15,6 +15,7 @@ import org.jspecify.annotations.Nullable;
 import org.springframework.security.core.GrantedAuthority;
 
 import java.time.Instant;
+import java.util.Locale;
 import java.util.UUID;
 
 @Entity
@@ -48,6 +49,8 @@ public class Role implements GrantedAuthority {
   }
 
   public static Role create(String name) {
-    return new Role(name);
+    var nameNormalized = name.trim().toUpperCase(Locale.ROOT).replaceAll("\\s", "_");
+
+    return new Role(nameNormalized);
   }
 }

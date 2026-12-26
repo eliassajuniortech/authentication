@@ -1,13 +1,13 @@
 package br.com.eliassajunior.authentication.controller.user;
 
 import br.com.eliassajunior.authentication.controller.user.request.CreateUserRequest;
-import br.com.eliassajunior.authentication.controller.user.request.UpdateUserNameRequest;
+import br.com.eliassajunior.authentication.controller.user.request.UpdateNameUserRequest;
 import br.com.eliassajunior.authentication.controller.user.response.UserResponse;
 import br.com.eliassajunior.authentication.entity.User;
 import br.com.eliassajunior.authentication.service.user.CreateUserService;
 import br.com.eliassajunior.authentication.service.user.FindUserService;
 import br.com.eliassajunior.authentication.service.user.RemoveUserService;
-import br.com.eliassajunior.authentication.service.user.UpdateUserNameService;
+import br.com.eliassajunior.authentication.service.user.UpdateNameUserService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -28,7 +28,7 @@ public class UserController {
 
   private final CreateUserService createUserService;
   private final FindUserService findUserService;
-  private final UpdateUserNameService updateUserNameService;
+  private final UpdateNameUserService updateNameUserService;
   private final RemoveUserService removeUserService;
 
   @PostMapping
@@ -46,8 +46,8 @@ public class UserController {
   }
 
   @PatchMapping
-  public ResponseEntity<UserResponse> updateName(@AuthenticationPrincipal User user, @Valid @RequestBody UpdateUserNameRequest request) {
-    var output = this.updateUserNameService.execute(user.getId(), request.toInput());
+  public ResponseEntity<UserResponse> updateName(@AuthenticationPrincipal User user, @Valid @RequestBody UpdateNameUserRequest request) {
+    var output = this.updateNameUserService.execute(user.getId(), request.toInput());
 
     return ResponseEntity.status(HttpStatus.OK).body(UserResponse.from(output));
   }

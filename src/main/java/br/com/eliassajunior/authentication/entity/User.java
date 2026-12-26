@@ -1,6 +1,5 @@
 package br.com.eliassajunior.authentication.entity;
 
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -23,6 +22,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import java.time.Instant;
 import java.util.Collection;
 import java.util.HashSet;
+import java.util.Locale;
 import java.util.Set;
 import java.util.UUID;
 
@@ -51,7 +51,7 @@ public class User implements UserDetails {
   @Column(nullable = false)
   private String password;
 
-  @ManyToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
+  @ManyToMany(fetch = FetchType.EAGER)
   @JoinTable(name = "users_roles", joinColumns = @JoinColumn(name = "user_id", nullable = false), inverseJoinColumns = @JoinColumn(name = "role_id", nullable = false))
   private Set<Role> roles = new HashSet<>();
 
@@ -74,14 +74,17 @@ public class User implements UserDetails {
   }
 
   public static User create(String name, String email, String password) {
-    return new User(name, email, password);
+    var nameNormalized = name.trim().replaceAll("\\s", " ");
+    var emailNormalizer = email.trim().toLowerCase(Locale.ROOT);
+
+    return new User(nameNormalized, emailNormalizer, password);
   }
 
-  public void setRoles(Role role) {
+  public void addRoles(Role role) {
     this.roles.add(role);
   }
 
   public void changeName(String value) {
-    this.name = value;
+    this.name = value.trim().replaceAll("\\s", " ");
   }
 }

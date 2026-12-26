@@ -2,7 +2,7 @@ package br.com.eliassajunior.authentication.service.user;
 
 import br.com.eliassajunior.authentication.repository.UserRepository;
 import br.com.eliassajunior.authentication.service.user.exception.UserNotFoundException;
-import br.com.eliassajunior.authentication.service.user.input.UpdateUserNameInput;
+import br.com.eliassajunior.authentication.service.user.input.UpdateNameUserInput;
 import br.com.eliassajunior.authentication.service.user.output.UserOutput;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -11,13 +11,13 @@ import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
-public class UpdateUserNameService {
+public class UpdateNameUserService {
 
   private final UserRepository userRepository;
 
-  public UserOutput execute(UUID id, UpdateUserNameInput input) {
+  public UserOutput execute(UUID id, UpdateNameUserInput input) {
     var user = this.userRepository.findById(id).orElseThrow(
-            () -> new UserNotFoundException("User not found.")
+            () -> new UserNotFoundException()
     );
 
     var name = input.name() == null || input.name().isBlank() ? user.getName() : input.name();

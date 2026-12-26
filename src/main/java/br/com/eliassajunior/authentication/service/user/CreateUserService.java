@@ -1,6 +1,5 @@
 package br.com.eliassajunior.authentication.service.user;
 
-import br.com.eliassajunior.authentication.entity.Role;
 import br.com.eliassajunior.authentication.entity.User;
 import br.com.eliassajunior.authentication.repository.RoleRepository;
 import br.com.eliassajunior.authentication.repository.UserRepository;
@@ -21,14 +20,16 @@ public class CreateUserService {
 
   public UserOutput execute(CreateUserInput input) {
     if (this.userRepository.existsByEmail(input.email())) {
-      throw new EmailAlreadyExistsException("E-mail já está cadastrado.");
+      throw new EmailAlreadyExistsException();
     }
 
     var password = this.passwordEncoder.encode(input.password());
     var user = User.create(input.name(), input.email(), password);
 
-    var role = this.roleRepository.findRoleByName("ROLE_USER").orElse(Role.create("ROLE_USER"));
-    user.setRoles(role);
+    var role = this.roleRepository.findRoleByName("ROLE_USER").orElseThrow(
+            () -> new IllegalStateException("Role não encontrada!")
+    );
+    user.addRoles(role);
 
     var saved = this.userRepository.save(user);
 
